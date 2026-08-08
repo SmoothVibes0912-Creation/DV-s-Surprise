@@ -1,0 +1,918 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+
+    background-image: url("images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+body.night-mode {
+    background: transparent;
+}
+
+body.night-mode #dashboard {
+    background: transparent;
+}
+
+body.night-mode .grass {
+    filter: brightness(0.4) contrast(1.2);
+}
+
+
+/* ==========================================
+   SPLASH SCREEN
+========================================== */
+
+#splash {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+    z-index: 9998;
+
+    padding: 20px;
+    text-align: center;
+}
+
+.logo img {
+    width: min(300px, 70vw);
+    height: auto;
+    max-height: 200px;
+
+    object-fit: contain;
+
+    animation: pulse 1s infinite;
+}
+
+h1 {
+    color: cyan;
+    letter-spacing: 3px;
+    margin: 5px;
+}
+
+#loadingText {
+    margin-top: 40px;
+    color: #66ffff;
+    font-size: clamp(15px, 3vw, 20px);
+}
+
+.loader {
+    width: min(350px, 80vw);
+    height: 12px;
+
+    margin-top: 20px;
+
+    background: #222;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loader-fill {
+    width: 0%;
+    height: 100%;
+    background: cyan;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.background-glow {
+    position: absolute;
+
+    width: min(500px, 90vw);
+    height: min(500px, 90vw);
+
+    border-radius: 50%;
+
+    background: radial-gradient(cyan, transparent 70%);
+    filter: blur(70px);
+
+    animation: glowMove 4s infinite alternate;
+
+    z-index: -1;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(-150px, -80px);
+    }
+
+    to {
+        transform: translate(150px, 80px);
+    }
+}
+
+.scanner {
+    position: absolute;
+
+    top: -120px;
+    left: 0;
+
+    width: 100%;
+    height: 120px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(57, 255, 20, 0.6),
+        transparent
+    );
+
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    from {
+        top: -120px;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
+
+/* ==========================================
+   WELCOME SCREEN
+========================================== */
+
+#welcomeScreen {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: transparent;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1s;
+
+    z-index: 9999;
+
+    text-align: center;
+}
+
+#welcomeScreen h1 {
+    color: cyan !important;
+    text-shadow: 0 0 25px yellow;
+
+    font-size: clamp(28px, 7vw, 50px);
+}
+
+#welcomeScreen p {
+    color: #00ffff !important;
+    text-shadow: 0 0 20px yellow;
+}
+
+#welcomeScreen * {
+    color: cyan;
+}
+
+#welcomeScreen.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+#dashboard {
+    width: 100%;
+    min-height: 100vh;
+
+    background: transparent;
+    color: white;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+    width: 100%;
+
+    padding: 12px;
+
+    background: rgba(0, 0, 0, 0.30);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 2px solid cyan;
+
+    text-align: center;
+}
+
+.header h1 {
+    color: cyan;
+
+    font-size: clamp(16px, 3vw, 24px);
+    line-height: 1.25;
+
+    word-break: normal;
+}
+
+.top-status {
+    margin-top: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px 20px;
+
+    font-size: clamp(12px, 2vw, 15px);
+}
+
+#modeToggleBtn {
+    background: cyan;
+    color: #000;
+
+    border: none;
+
+    padding: 6px 14px;
+
+    font-weight: bold;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   EMERGENCY BANNER
+========================================== */
+
+.banner-hidden {
+    display: none;
+}
+
+#emergencyBanner {
+    width: 100%;
+
+    background: #ff0000;
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 8px;
+
+    font-size: clamp(13px, 2.5vw, 18px);
+
+    font-weight: bold;
+
+    animation: bannerFlash 0.5s infinite alternate;
+
+    overflow-wrap: anywhere;
+}
+
+@keyframes bannerFlash {
+    from {
+        background: #ff0000;
+    }
+
+    to {
+        background: #990000;
+    }
+}
+
+
+/* ==========================================
+   ROAD AREA
+========================================== */
+
+#roadArea {
+    width: 100%;
+
+    min-height: 0;
+
+    border-bottom: 2px solid cyan;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: clamp(6px, 1.5vw, 10px);
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   RESPONSIVE MAP
+========================================== */
+
+.map {
+    position: relative;
+
+    width: min(900px, 100%);
+
+    /*
+       IMPORTANT:
+       SVG viewBox = 900 x 420
+       Therefore map keeps same ratio.
+    */
+    aspect-ratio: 900 / 420;
+
+    height: auto;
+
+    overflow: hidden;
+
+    border-radius: clamp(10px, 2vw, 20px);
+
+    border: 3px solid #222;
+
+    background: #4CAF50;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   GRASS
+========================================== */
+
+.grass {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(circle, #5fbf5f 2px, transparent 2px),
+        radial-gradient(circle, #4aa84a 2px, transparent 2px),
+        linear-gradient(#6cc56c, #4da94d);
+
+    background-size:
+        25px 25px,
+        35px 35px,
+        100% 100%;
+
+    z-index: 1;
+}
+
+
+/* ==========================================
+   HILLS
+========================================== */
+
+.hill {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: linear-gradient(#2f7d32, #1b5e20);
+
+    z-index: 2;
+}
+
+.hill1 {
+    width: 22.2%;
+    aspect-ratio: 1;
+
+    top: -9.5%;
+    right: 20%;
+}
+
+.hill2 {
+    width: 17.8%;
+    aspect-ratio: 1;
+
+    top: 19%;
+    right: 13.3%;
+}
+
+
+/* ==========================================
+   ROAD SVG
+========================================== */
+
+#roadSVG {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 3;
+
+    display: block;
+}
+
+
+/* ==========================================
+   VEHICLE LAYER
+========================================== */
+
+#vehicleLayer {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    pointer-events: none;
+
+    z-index: 10;
+}
+
+.car-svg {
+    position: absolute;
+
+    /*
+       Scale with map
+    */
+    width: clamp(32px, 5.55%, 50px);
+    height: auto;
+
+    transform-origin: center center;
+
+    transition: opacity 0.3s ease;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   TREES
+========================================== */
+
+.tree {
+    position: absolute;
+
+    width: clamp(15px, 2.9%, 26px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: #1fa34a;
+
+    border: clamp(1px, 0.3vw, 3px) solid #0d5f2d;
+
+    z-index: 5;
+}
+
+.t1 {
+    top: 5%;
+    left: 3.33%;
+}
+
+.t2 {
+    top: 38.1%;
+    left: 2.22%;
+}
+
+.t3 {
+    top: 76.2%;
+    left: 3.33%;
+}
+
+.t4 {
+    top: 4.76%;
+    left: 50%;
+}
+
+.t5 {
+    top: 4.76%;
+    left: 91.1%;
+}
+
+.t6 {
+    top: 76.2%;
+    left: 88.9%;
+}
+
+
+/* ==========================================
+   BUSHES
+========================================== */
+
+.bush {
+    position: absolute;
+
+    width: clamp(11px, 2%, 18px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: #2fd65b;
+
+    z-index: 5;
+}
+
+.b1 {
+    top: 38.1%;
+    left: 10%;
+}
+
+.b2 {
+    top: 4.76%;
+    left: 31.1%;
+}
+
+.b3 {
+    top: 85.7%;
+    left: 83.3%;
+}
+
+.b4 {
+    top: 57.1%;
+    left: 93.3%;
+}
+
+
+/* ==========================================
+   BOTTOM PANELS
+========================================== */
+
+.bottomPanel {
+    display: flex;
+
+    flex-direction: row;
+
+    flex-wrap: nowrap;
+
+    justify-content: space-between;
+    align-items: stretch;
+
+    width: min(95%, 1200px);
+
+    margin: 20px auto;
+
+    gap: 15px;
+}
+
+.leftPanel,
+.centerPanel,
+.rightPanel {
+    flex: 1;
+    min-width: 0;
+
+    padding: 15px;
+
+    background: rgba(0, 0, 0, 0.30);
+
+    backdrop-filter: blur(10px);
+
+    border: 2px solid cyan;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.leftPanel h2,
+.centerPanel h2,
+.rightPanel h2 {
+    color: cyan;
+
+    font-size: clamp(14px, 2vw, 18px);
+
+    line-height: 1.3;
+}
+
+.leftPanel p,
+.rightPanel p {
+    font-size: clamp(12px, 1.7vw, 14px);
+
+    margin: 5px 0;
+
+    overflow-wrap: anywhere;
+}
+
+#systemStatus {
+    font-size: clamp(18px, 3vw, 24px);
+
+    color: lime;
+
+    margin-top: 10px;
+
+    line-height: 1.25;
+}
+
+
+/* ==========================================
+   DEMO CONTROLS
+========================================== */
+
+.demo-controls {
+    margin-top: 10px;
+
+    display: flex;
+
+    gap: 8px;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+}
+
+.demo-controls button {
+    background: rgba(0, 0, 0, 0.35);
+
+    color: white;
+
+    border: 1px solid cyan;
+
+    padding: 6px 10px;
+
+    font-size: 11px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   ALERTS
+========================================== */
+
+.side-alert {
+    font-size: clamp(12px, 1.8vw, 15px);
+
+    font-weight: bold;
+
+    padding: 6px;
+
+    margin: 8px 0;
+
+    border-radius: 6px;
+
+    background: rgba(0, 255, 0, 0.1);
+
+    color: lime;
+
+    border: 1px solid lime;
+
+    overflow-wrap: anywhere;
+}
+
+.side-alert.warning {
+    background: rgba(255, 255, 0, 0.2);
+
+    color: yellow;
+
+    border: 1px solid yellow;
+}
+
+.side-alert.danger {
+    background: rgba(255, 0, 0, 0.3);
+
+    color: #ff3333;
+
+    border: 1px solid red;
+
+    animation: alertBlink 0.6s infinite alternate;
+}
+
+.panel-divider {
+    border: 0;
+
+    height: 1px;
+
+    background: cyan;
+
+    margin: 8px 0;
+}
+
+@keyframes alertBlink {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.4;
+    }
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    #roadArea {
+        padding: 8px;
+    }
+
+    .bottomPanel {
+        gap: 10px;
+        width: 94%;
+    }
+
+    .leftPanel,
+    .centerPanel,
+    .rightPanel {
+        padding: 12px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .header {
+        padding: 10px 8px;
+    }
+
+    .header h1 {
+        font-size: 17px;
+        letter-spacing: 1.5px;
+    }
+
+    .top-status {
+        gap: 7px 12px;
+        font-size: 12px;
+    }
+
+    #modeToggleBtn {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    #roadArea {
+        padding: 6px;
+    }
+
+    .map {
+        width: 100%;
+        border-width: 2px;
+        border-radius: 12px;
+    }
+
+    .bottomPanel {
+        width: calc(100% - 16px);
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        margin: 12px auto 20px;
+    }
+
+    .leftPanel,
+    .centerPanel,
+    .rightPanel {
+        width: 100%;
+
+        flex: none;
+
+        padding: 12px;
+    }
+
+    .leftPanel h2,
+    .centerPanel h2,
+    .rightPanel h2 {
+        font-size: 15px;
+    }
+
+    #systemStatus {
+        font-size: 20px;
+    }
+
+    .demo-controls button {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 420px) {
+
+    .header h1 {
+        font-size: 15px;
+    }
+
+    .top-status {
+        font-size: 11px;
+        gap: 5px 8px;
+    }
+
+    #modeToggleBtn {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    #emergencyBanner {
+        font-size: 12px;
+        padding: 7px 5px;
+    }
+
+    .bottomPanel {
+        width: calc(100% - 12px);
+    }
+
+    .leftPanel,
+    .centerPanel,
+    .rightPanel {
+        padding: 10px;
+    }
+}
+
+
+/* ==========================================
+   VERY SHORT SCREENS
+========================================== */
+
+@media (max-height: 600px) and (orientation: landscape) {
+
+    .header {
+        padding: 6px;
+    }
+
+    .top-status {
+        margin-top: 4px;
+    }
+
+    #roadArea {
+        padding: 4px;
+    }
+
+    .bottomPanel {
+        margin-top: 8px;
+    }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Blind Turn Safety System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="day-mode">
+
+    <div id="splash">
+        <div class="background-glow"></div>
+        <div class="scanner"></div>
+        <div class="logo">
+            <img src="./logo.png" alt="Logo">
+        </div>
+        <h1>AI SMART</h1>
+        <h1>BLIND TURN</h1>
+        <h1>SAFETY SYSTEM</h1>
+        <p id="loadingText">Initializing AI...</p>
+        <div class="loader">
+            <div class="loader-fill"></div>
+        </div>
+    </div>
+
+    <div id="welcomeScreen">
+        <div class="sparkles"></div>
+        <h2>✨ Welcome to the World of</h2>
+        <h1>AI Innovation</h1>
+        <h3>by</h3>
+        <h2>Siddharth Khare</h2>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+
+        <div class="header">
+            <h1>AI SMART BLIND TURN SAFETY SYSTEM</h1>
+            <div class="top-status">
+                <span id="time">00:00:00</span>
+                <span id="wifi">📶 WiFi: Connected</span>
+                <span id="esp">🟢 ESP32: Online</span>
+                <span id="themeMode">☀️ Day Mode</span>
+                <button id="modeToggleBtn" onclick="toggleDemoMode()">🎮 Mode: DEMO</button>
+            </div>
+        </div>
+
+        <div id="emergencyBanner" class="banner-hidden">
+            <span id="bannerText">🚨 EMERGENCY ALERT</span>
+        </div>
+
+        <div id="roadArea">
+            <div class="map">
+
+                <div class="grass"></div>
+
+                <div class="hill hill1"></div>
+                <div class="hill hill2"></div>
+
+                <svg id="roadSVG" viewBox="0 0 900 420" preserveAspectRatio="none">
+                    <path d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
+                          fill="none" stroke="white" stroke-width="108" stroke-linecap="butt" stroke-linejoin="round"/>
+                    <path id="roadPath" d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
+                          fill="none" stroke="#2d2d2d" stroke-width="90" stroke-linecap="butt" stroke-linejoin="round"/>
+                    <path d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
+                          fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="94" stroke-linecap="butt" stroke-linejoin="round"/>
+                    <path d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
+                          fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-dasharray="18 16"/>
+                </svg>
+
+                <div class="tree t1"></div>
+                <div class="tree t2"></div>
+                <div class="tree t3"></div>
+                <div class="tree t4"></div>
+                <div class="tree t5"></div>
+                <div class="tree t6"></div>
+
+                <div class="bush b1"></div>
+                <div class="bush b2"></div>
+                <div class="bush b3"></div>
+                <div class="bush b4"></div>
+
+                <div id="vehicleLayer">
+                    <svg id="redCar" class="car-svg" viewBox="0 0 60 30">
+                        <rect x="5" y="2" width="50" height="26" rx="6" fill="#e74c3c" stroke="#111" stroke-width="2"/>
+                        <rect x="15" y="5" width="12" height="20" rx="3" fill="#333"/>
+                        <rect x="33" y="5" width="10" height="20" rx="2" fill="#333"/>
+                        <circle cx="8" cy="6" r="2.5" fill="#f1c40f"/>
+                        <circle cx="8" cy="24" r="2.5" fill="#f1c40f"/>
+                        <circle cx="52" cy="6" r="2.5" fill="#ff3333"/>
+                        <circle cx="52" cy="24" r="2.5" fill="#ff3333"/>
+                    </svg>
+
+                    <svg id="greenCar" class="car-svg" viewBox="0 0 60 30">
+                        <rect x="5" y="2" width="50" height="26" rx="6" fill="#2ecc71" stroke="#111" stroke-width="2"/>
+                        <rect x="15" y="5" width="12" height="20" rx="3" fill="#333"/>
+                        <rect x="33" y="5" width="10" height="20" rx="2" fill="#333"/>
+                        <circle cx="8" cy="6" r="2.5" fill="#f1c40f"/>
+                        <circle cx="8" cy="24" r="2.5" fill="#f1c40f"/>
+                        <circle cx="52" cy="6" r="2.5" fill="#ff3333"/>
+                        <circle cx="52" cy="24" r="2.5" fill="#ff3333"/>
+                    </svg>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="bottomPanel">
+            <div class="leftPanel">
+                <h2>🚗 LEFT SIDE ROAD</h2>
+                <div class="side-alert" id="leftAlert">STATUS: CLEAR / SAFE</div>
+                <hr class="panel-divider">
+                <p>Distance : <span id="leftDistance">--</span></p>
+                <p>Speed : <span id="leftSpeed">--</span></p>
+                <p>Vehicles : <span id="leftCount">0</span></p>
+                <p>Sensor Health : <span id="leftSensorHealth">🟢 HEALTHY</span></p>
+            </div>
+
+            <div class="centerPanel">
+                <h2>🚦 MAIN SYSTEM</h2>
+                <h1 id="systemStatus">SAFE</h1>
+                <div class="demo-controls">
+                    <button onclick="triggerAmbulanceDemo()">🚑 Ambulance Test</button>
+                    <button onclick="triggerObstacleDemo()">🚧 Obstacle Test</button>
+                </div>
+            </div>
+
+            <div class="rightPanel">
+                <h2>🚙 RIGHT SIDE ROAD</h2>
+                <div class="side-alert" id="rightAlert">STATUS: CLEAR / SAFE</div>
+                <hr class="panel-divider">
+                <p>Distance : <span id="rightDistance">--</span></p>
+                <p>Speed : <span id="rightSpeed">--</span></p>
+                <p>Vehicles : <span id="rightCount">0</span></p>
+                <p>Sensor Health : <span id="rightSensorHealth">🟢 HEALTHY</span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
