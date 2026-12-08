@@ -4,142 +4,430 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Smart Blind Turn Safety System</title>
+    <meta name="theme-color" content="#eee5ff">
+
+    <title>Diksha's Birthday Surprise</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body class="day-mode">
+<body>
 
-    <div id="splash">
-        <div class="background-glow"></div>
-        <div class="scanner"></div>
-        <div class="logo">
-            <img src="./logo.png" alt="Logo">
-        </div>
-        <h1>AI SMART</h1>
-        <h1>BLIND TURN</h1>
-        <h1>SAFETY SYSTEM</h1>
-        <p id="loadingText">Initializing AI...</p>
-        <div class="loader">
-            <div class="loader-fill"></div>
-        </div>
-    </div>
+<main>
 
-    <div id="welcomeScreen">
-        <div class="sparkles"></div>
-        <h2>✨ Welcome to the World of</h2>
-        <h1>AI Innovation</h1>
-        <h3>by</h3>
-        <h2>Siddharth Khare</h2>
-    </div>
+    <!-- SCENE 01 : WELCOME -->
 
-    <div id="dashboard" style="display:none;">
+    <section class="welcome-scene scene active" id="welcomeScene">
 
-        <div class="header">
-            <h1>AI SMART BLIND TURN SAFETY SYSTEM</h1>
-            <div class="top-status">
-                <span id="time">00:00:00</span>
-                <span id="wifi">📶 WiFi: Connected</span>
-                <span id="esp">🟢 ESP32: Online</span>
-                <span id="themeMode">☀️ Day Mode</span>
-                <button id="modeToggleBtn" onclick="toggleDemoMode()">🎮 Mode: DEMO</button>
-            </div>
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="grain"></div>
+
+        <div class="sparkle-field" aria-hidden="true">
+            <svg class="sparkle sparkle-a" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
+            <svg class="sparkle sparkle-b" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
+            <svg class="sparkle sparkle-c" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
+            <svg class="sparkle sparkle-d" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
         </div>
 
-        <div id="emergencyBanner" class="banner-hidden">
-            <span id="bannerText">🚨 EMERGENCY ALERT</span>
-        </div>
+        <div class="scene-inner">
 
-        <div id="roadArea">
-            <div class="map">
+            <section class="character-stage">
+                <div class="character-halo"></div>
+                <div class="floor-glow"></div>
 
-                <div class="grass"></div>
+                <img
+                    src="sid-welcome.png"
+                    alt="Sid holding a gift"
+                    class="sid-character"
+                >
 
-                <div class="hill hill1"></div>
-                <div class="hill hill2"></div>
+                <span class="tiny-star star-one"></span>
+                <span class="tiny-star star-two"></span>
+            </section>
 
-                <svg id="roadSVG" viewBox="0 0 900 420" preserveAspectRatio="none">
-                    <path d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
-                          fill="none" stroke="white" stroke-width="108" stroke-linecap="butt" stroke-linejoin="round"/>
-                    <path id="roadPath" d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
-                          fill="none" stroke="#2d2d2d" stroke-width="90" stroke-linecap="butt" stroke-linejoin="round"/>
-                    <path d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
-                          fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="94" stroke-linecap="butt" stroke-linejoin="round"/>
-                    <path d="M 90 95 H 560 A 100 100 0 0 1 660 195 V 385" 
-                          fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-dasharray="18 16"/>
-                </svg>
+            <section class="welcome-copy">
 
-                <div class="tree t1"></div>
-                <div class="tree t2"></div>
-                <div class="tree t3"></div>
-                <div class="tree t4"></div>
-                <div class="tree t5"></div>
-                <div class="tree t6"></div>
+                <p class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    A LITTLE SOMETHING FOR YOU
+                    <span class="eyebrow-line"></span>
+                </p>
 
-                <div class="bush b1"></div>
-                <div class="bush b2"></div>
-                <div class="bush b3"></div>
-                <div class="bush b4"></div>
+                <h1>
+                    <span class="title-small">A surprise made</span>
+                    <br>
+                    <span class="title-highlight">just for Diksha</span>
+                </h1>
 
-                <div id="vehicleLayer">
-                    <svg id="redCar" class="car-svg" viewBox="0 0 60 30">
-                        <rect x="5" y="2" width="50" height="26" rx="6" fill="#e74c3c" stroke="#111" stroke-width="2"/>
-                        <rect x="15" y="5" width="12" height="20" rx="3" fill="#333"/>
-                        <rect x="33" y="5" width="10" height="20" rx="2" fill="#333"/>
-                        <circle cx="8" cy="6" r="2.5" fill="#f1c40f"/>
-                        <circle cx="8" cy="24" r="2.5" fill="#f1c40f"/>
-                        <circle cx="52" cy="6" r="2.5" fill="#ff3333"/>
-                        <circle cx="52" cy="24" r="2.5" fill="#ff3333"/>
+                <p class="intro-text">
+                    Some moments are made a little more special
+                    <br class="desktop-break">
+                    when they are shared with someone wonderful.
+                </p>
+
+                <button class="start-button" id="startButton">
+                    <span>Begin the surprise</span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 12h15m-6-6 6 6-6 6"/>
                     </svg>
+                </button>
 
-                    <svg id="greenCar" class="car-svg" viewBox="0 0 60 30">
-                        <rect x="5" y="2" width="50" height="26" rx="6" fill="#2ecc71" stroke="#111" stroke-width="2"/>
-                        <rect x="15" y="5" width="12" height="20" rx="3" fill="#333"/>
-                        <rect x="33" y="5" width="10" height="20" rx="2" fill="#333"/>
-                        <circle cx="8" cy="6" r="2.5" fill="#f1c40f"/>
-                        <circle cx="8" cy="24" r="2.5" fill="#f1c40f"/>
-                        <circle cx="52" cy="6" r="2.5" fill="#ff3333"/>
-                        <circle cx="52" cy="24" r="2.5" fill="#ff3333"/>
-                    </svg>
-                </div>
+                <p class="soft-note">
+                    Made with care · Just for you
+                </p>
 
-            </div>
+            </section>
+
         </div>
 
-        <div class="bottomPanel">
-            <div class="leftPanel">
-                <h2>🚗 LEFT SIDE ROAD</h2>
-                <div class="side-alert" id="leftAlert">STATUS: CLEAR / SAFE</div>
-                <hr class="panel-divider">
-                <p>Distance : <span id="leftDistance">--</span></p>
-                <p>Speed : <span id="leftSpeed">--</span></p>
-                <p>Vehicles : <span id="leftCount">0</span></p>
-                <p>Sensor Health : <span id="leftSensorHealth">🟢 HEALTHY</span></p>
-            </div>
-
-            <div class="centerPanel">
-                <h2>🚦 MAIN SYSTEM</h2>
-                <h1 id="systemStatus">SAFE</h1>
-                <div class="demo-controls">
-                    <button onclick="triggerAmbulanceDemo()">🚑 Ambulance Test</button>
-                    <button onclick="triggerObstacleDemo()">🚧 Obstacle Test</button>
-                </div>
-            </div>
-
-            <div class="rightPanel">
-                <h2>🚙 RIGHT SIDE ROAD</h2>
-                <div class="side-alert" id="rightAlert">STATUS: CLEAR / SAFE</div>
-                <hr class="panel-divider">
-                <p>Distance : <span id="rightDistance">--</span></p>
-                <p>Speed : <span id="rightSpeed">--</span></p>
-                <p>Vehicles : <span id="rightCount">0</span></p>
-                <p>Sensor Health : <span id="rightSensorHealth">🟢 HEALTHY</span></p>
-            </div>
+        <div class="bottom-caption">
+            <span></span>
+            <p>TAKE YOUR TIME · ENJOY THE LITTLE MOMENTS</p>
+            <span></span>
         </div>
+
+    </section>
+
+
+    <!-- SCENE 02 : GIFT BOX -->
+
+    <section class="gift-scene scene" id="giftScene">
+
+        <div class="gift-background-glow"></div>
+
+        <div class="gift-sparkles" aria-hidden="true">
+
+            <svg class="gift-star gs-one" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
+
+            <svg class="gift-star gs-two" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
+
+            <svg class="gift-star gs-three" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
+
+            <svg class="gift-star gs-four" viewBox="0 0 40 40">
+                <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z"/>
+            </svg>
+
+        </div>
+
+        <div class="gift-content">
+
+            <p class="gift-eyebrow">A SPECIAL SURPRISE</p>
+
+            <h2 class="gift-heading">
+                Something is waiting<br>
+                <span>just for you...</span>
+            </h2>
+
+            <p class="gift-description" id="giftDescription">
+                A little gift, wrapped with lots of care.
+            </p>
+
+            <div class="gift-stage">
+
+                <div class="gift-light" id="giftLight"></div>
+
+                <button
+                    class="gift-box-button"
+                    id="giftBoxButton"
+                    aria-label="Tap to open your birthday gift"
+                    type="button"
+                >
+
+                    <div class="gift-box">
+
+                        <div class="gift-box-body">
+
+                            <div class="box-front-ribbon"></div>
+                            <div class="box-front-bow"></div>
+
+                            <div class="box-heart heart-left">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 21S2 14.5 2 8.5C2 3 9 2 12 7C15 2 22 3 22 8.5C22 14.5 12 21 12 21Z"/>
+                                </svg>
+                            </div>
+
+                            <div class="box-heart heart-right">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 21S2 14.5 2 8.5C2 3 9 2 12 7C15 2 22 3 22 8.5C22 14.5 12 21 12 21Z"/>
+                                </svg>
+                            </div>
+
+                        </div>
+
+                        <div class="gift-box-lid" id="giftLid">
+
+                            <div class="lid-top-ribbon"></div>
+
+                            <div class="gift-bow">
+                                <div class="bow-loop bow-left"></div>
+                                <div class="bow-loop bow-right"></div>
+                                <div class="bow-knot"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="box-inner-glow"></div>
+
+                    </div>
+
+                </button>
+
+                <div class="gift-shadow"></div>
+
+            </div>
+
+            <p class="tap-instruction" id="tapInstruction">
+                Tap the gift box to open it
+            </p>
+
+            <div class="gift-reveal" id="giftReveal">
+
+                <h3>A little surprise for you!</h3>
+
+                <p>
+                    Because someone deserves a little extra happiness today.
+                </p>
+
+                <button class="continue-button" id="continueButton" type="button">
+                    Continue <span>→</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="gift-bottom-caption">
+            MADE WITH CARE · WRAPPED WITH LOVE
+        </div>
+
+    </section>
+
+
+    <!-- SCENE 03 : MAGICAL SURPRISE -->
+
+    <section class="memory-scene scene" id="memoryScene">
+
+        <div class="memory-glow"></div>
+        <div class="memory-orb"></div>
+
+        <div class="memory-particles" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+
+        <div class="memory-content">
+
+            <p class="memory-eyebrow">A MOMENT MADE FOR YOU</p>
+
+            <div class="memory-star">✦</div>
+
+            <h2>
+                A little surprise<br>
+                <span>is waiting for you...</span>
+            </h2>
+
+            <p class="memory-description">
+                Every little detail has been put together
+                to make your day a little more special.
+            </p>
+
+            <div class="memory-divider">
+                <span></span>
+                <div>♡</div>
+                <span></span>
+            </div>
+
+            <button class="memory-continue" id="memoryContinue">
+                Let's continue <span>→</span>
+            </button>
+
+        </div>
+
+        <div class="memory-footer">
+            MADE WITH CARE · JUST FOR YOU
+        </div>
+
+    </section>
+
+
+    <!-- SCENE 04 : BIRTHDAY CELEBRATION -->
+
+    <section class="cake-scene scene" id="cakeScene">
+
+        <div class="cake-content">
+
+            <p class="cake-eyebrow">A VERY SPECIAL DAY</p>
+
+            <h2>
+    Happy Birthday
+    <span>Diksha!</span>
+</h2>
+
+            <p class="cake-description">
+                It's time to celebrate your special day!
+            </p>
+
+            <div class="cake-art-wrap">
+                <img
+                    src="cake-celebration.png"
+                    alt="Diksha cutting her birthday cake with Sid, Krishna Ji and Radha Ji"
+                    class="cake-art"
+                >
+            </div>
+
+            <div class="cake-confetti" id="cakeConfetti"></div>
+
+            <p class="cake-message">
+                May your day be filled with smiles and beautiful moments. ♡
+            </p>
+
+            <button class="cake-continue" id="cakeContinue">
+                A little more surprise <span>→</span>
+            </button>
+
+        </div>
+
+        <div class="cake-footer">
+            MADE WITH CARE · JUST FOR YOU
+        </div>
+
+    </section>
+
+
+    <!-- SCENE 05 : MAGICAL BALLOONS -->
+
+    <section class="balloon-scene scene" id="balloonScene">
+
+        <!-- Balloons occupy the full scene -->
+
+        <div class="balloon-area" id="balloonArea">
+
+            <button class="balloon" data-index="0" type="button" aria-label="Balloon 1">
+                <span class="balloon-shape balloon-pink"></span>
+                <span class="balloon-ribbon"></span>
+            </button>
+
+            <button class="balloon" data-index="1" type="button" aria-label="Balloon 2">
+                <span class="balloon-shape balloon-purple"></span>
+                <span class="balloon-ribbon"></span>
+            </button>
+
+            <button class="balloon" data-index="2" type="button" aria-label="Balloon 3">
+                <span class="balloon-shape balloon-yellow"></span>
+                <span class="balloon-ribbon"></span>
+            </button>
+
+            <button class="balloon" data-index="3" type="button" aria-label="Balloon 4">
+                <span class="balloon-shape balloon-blue"></span>
+                <span class="balloon-ribbon"></span>
+            </button>
+
+            <button class="balloon" data-index="4" type="button" aria-label="Balloon 5">
+                <span class="balloon-shape balloon-peach"></span>
+                <span class="balloon-ribbon"></span>
+            </button>
+
+            <button class="balloon" data-index="5" type="button" aria-label="Balloon 6">
+                <span class="balloon-shape balloon-lilac"></span>
+                <span class="balloon-ribbon"></span>
+            </button>
+
+        </div>
+
+        <!-- Balloon scene heading -->
+
+        <div class="balloon-content">
+
+            <p class="balloon-eyebrow">SIX LITTLE SURPRISES</p>
+
+            <h2>
+                A few words, <span>just for you...</span>
+            </h2>
+
+            <p class="balloon-description">
+                Tap each balloon and discover your birthday message.
+            </p>
+
+            <p class="balloon-hint" id="balloonHint">
+                Tap the balloons one by one ✨
+            </p>
+
+            <!-- Final sentence -->
+
+            <div class="revealed-message" id="revealedMessage">
+
+                <span class="sentence-slot"></span>
+                <span class="sentence-slot"></span>
+                <span class="sentence-slot"></span>
+                <span class="sentence-slot"></span>
+                <span class="sentence-slot"></span>
+                <span class="sentence-slot"></span>
+
+            </div>
+
+            <button class="balloon-continue" id="balloonContinue" disabled>
+                Read your letter →
+            </button>
+
+        </div>
+
+    </section>
+	<!-- SCENE 06 : HANDWRITTEN LETTER -->
+
+<section class="letter-scene scene" id="letterScene">
+
+    <div class="letter-content">
+
+        <p class="letter-eyebrow">A LITTLE NOTE FOR YOU ♡</p>
+
+        <h2>A letter <span>from me to you</span></h2>
+
+        <img src="letter-scene.png"
+             alt="Sid and Diksha"
+             class="letter-art">
+
+        <div class="letter-paper">
+
+            <div class="letter-paper-heading">A little something...</div>
+
+            <p id="handwrittenText"></p>
+
+            <span class="writing-cursor" id="writingCursor">✎</span>
+
+        </div>
+
+        <p class="letter-footer">Made with care, just for you ♡</p>
 
     </div>
 
-    <script src="script.js"></script>
+</section>
+</main>
+
+<script src="script.js"></script>
+
 </body>
-
 </html>

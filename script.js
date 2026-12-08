@@ -1,1544 +1,786 @@
-// ==========================================
-// AI SMART BLIND TURN SAFETY SYSTEM
-// Master Controller Script
-// ==========================================
+/* =========================================
+   DIKSHA'S BIRTHDAY SURPRISE
+   FIXED JAVASCRIPT
+   Navigation + Fireworks + Pixel Reveal
+   + Birthday Heading + Balloon Animation
+========================================= */
 
-let isDemoMode = true;
-let isNightMode = false;
-let ambulanceActive = false;
-let obstacleActive = false;
+document.addEventListener("DOMContentLoaded", () => {
 
-let lastRedPos = 0;
-let staticTimer = 0;
+    // =====================================
+    // 1. ELEMENTS
+    // =====================================
 
-let lastAmbulanceState = false;
-let speechUnlocked = false;
+    const welcomeScene = document.getElementById("welcomeScene");
+    const giftScene = document.getElementById("giftScene");
+    const memoryScene = document.getElementById("memoryScene");
+    const cakeScene = document.getElementById("cakeScene");
+    const balloonScene = document.getElementById("balloonScene");
 
+    const startButton = document.getElementById("startButton");
+    const giftBoxButton = document.getElementById("giftBoxButton");
+    const continueButton = document.getElementById("continueButton");
+    const memoryContinue = document.getElementById("memoryContinue");
+    const cakeContinue = document.getElementById("cakeContinue");
+    const balloonContinue = document.getElementById("balloonContinue");
 
-// ==========================================
-// SPEECH
-// ==========================================
+    const giftReveal = document.getElementById("giftReveal");
+    const giftDescription = document.getElementById("giftDescription");
+    const tapInstruction = document.getElementById("tapInstruction");
 
-function speak(text) {
+    const balloonHint = document.getElementById("balloonHint");
+    const revealedMessage = document.getElementById("revealedMessage");
 
-    try {
+    const balloons = document.querySelectorAll(".balloon");
 
-        if (!("speechSynthesis" in window)) {
-            return;
-        }
+    // =====================================
+    // 2. SCENE NAVIGATION
+    // =====================================
 
-        /*
-           Browser user-activation restriction:
-           speech will work after user interaction.
-        */
+    function showScene(scene) {
+        if (!scene) return;
 
-        if (!speechUnlocked) {
-            return;
-        }
+        document.querySelectorAll(".scene").forEach(item => {
+            item.classList.remove("active");
+        });
 
-        window.speechSynthesis.cancel();
+        scene.classList.add("active");
 
-        const msg = new SpeechSynthesisUtterance(text);
-
-        msg.lang = "en-US";
-        msg.rate = 0.9;
-        msg.pitch = 1;
-        msg.volume = 1;
-
-        window.speechSynthesis.speak(msg);
-
-    } catch (e) {
-
-        console.log("Speech synthesis unavailable.");
-
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     }
+
+    startButton?.addEventListener("click", () => {
+        showScene(giftScene);
+    });
+
+    continueButton?.addEventListener("click", () => {
+        showScene(memoryScene);
+    });
+
+    memoryContinue?.addEventListener("click", () => {
+        showScene(cakeScene);
+    });
+
+    cakeContinue?.addEventListener("click", () => {
+        showScene(balloonScene);
+    });
+
+    // =====================================
+    // 3. FIREWORKS
+    // =====================================
+
+    function createFireworksLayer(scene, id) {
+        if (!scene) return null;
+
+        let layer = document.getElementById(id);
+
+        if (!layer) {
+            layer = document.createElement("div");
+            layer.className = "fireworks-layer";
+            layer.id = id;
+            scene.appendChild(layer);
+        }
+
+        return layer;
+    }
+
+    const giftFireworks = createFireworksLayer(
+        giftScene, "giftFireworks"
+    );
+
+    const cakeFireworks = createFireworksLayer(
+        cakeScene, "cakeFireworks"
+    );
+
+    function launchFireworks(container, bursts = 7) {
+        if (!container) return;
+
+        const colors = [
+            "#d6a8ff",
+            "#f4b8d8",
+            "#f3d58a",
+            "#c6a7ff",
+            "#ffffff"
+        ];
+
+        for (let b = 0; b < bursts; b++) {
+
+            setTimeout(() => {
+
+                const burst = document.createElement("div");
+                burst.className = "firework-burst";
+
+                burst.style.left = (10 + Math.random() * 80) + "%";
+                burst.style.top = (10 + Math.random() * 65) + "%";
+
+                container.appendChild(burst);
+
+                for (let i = 0; i < 28; i++) {
+
+                    const particle = document.createElement("span");
+                    particle.className = "firework-particle";
+
+                    const angle = (Math.PI * 2 * i) / 28;
+                    const distance = 45 + Math.random() * 75;
+
+                    particle.style.setProperty(
+                        "--dx",
+                        Math.cos(angle) * distance + "px"
+                    );
+
+                    particle.style.setProperty(
+                        "--dy",
+                        Math.sin(angle) * distance + "px"
+                    );
+
+                    const color =
+                        colors[Math.floor(Math.random() * colors.length)];
+
+                    particle.style.background = color;
+                    particle.style.color = color;
+
+                    burst.appendChild(particle);
+                }
+
+                setTimeout(() => burst.remove(), 1500);
+
+            }, b * 450);
+        }
+    }
+
+    // =====================================
+    // 4. GIFT BOX OPENING
+    // =====================================
+
+    let giftOpened = false;
+
+    giftBoxButton?.addEventListener("click", () => {
+
+        if (giftOpened) return;
+
+        giftOpened = true;
+
+        giftBoxButton.classList.add("opened");
+
+        if (giftDescription) {
+            giftDescription.textContent =
+                "A little happiness, specially wrapped for you.";
+        }
+
+        if (tapInstruction) {
+            tapInstruction.style.display = "none";
+        }
+
+        setTimeout(() => {
+
+            giftReveal?.classList.add("show");
+
+            launchFireworks(giftFireworks, 8);
+
+        }, 650);
+
+    });
+
+    // =====================================
+    // 5. BIRTHDAY HEADING ANIMATION
+    // =====================================
+
+  function animateBirthdayHeading() {
+    const heading = document.querySelector("#cakeScene h2");
+
+    if (!heading || heading.dataset.animated === "true") return;
+
+    heading.dataset.animated = "true";
+
+    // Text ko empty karne se PEHLE save karo
+    const text = heading.textContent;
+    heading.innerHTML = "";
+
+    const nameStart = text.indexOf("Diksha");
+
+    const directions = [
+        [-350, -200], [350, -180],
+        [-300, 150], [300, 200],
+        [0, -300], [0, 300],
+        [-400, 0], [400, 0]
+    ];
+
+    [...text].forEach((char, index) => {
+        const span = document.createElement("span");
+
+        span.className = "birthday-word";
+
+        if (index >= nameStart) {
+            span.classList.add("name-letter");
+        }
+
+        span.textContent = char === " " ? "\u00A0" : char;
+
+        const direction = directions[index % directions.length];
+
+        span.style.setProperty("--from-x", `${direction[0]}px`);
+        span.style.setProperty("--from-y", `${direction[1]}px`);
+        span.style.animationDelay = `${index * 0.06}s`;
+
+        heading.appendChild(span);
+    });
 }
+    
 
+    // =====================================
+    // 6. CAKE IMAGE PIXEL REVEAL
+    // =====================================
 
-// Unlock speech after first user interaction
+    const cakeImage = cakeScene?.querySelector(".cake-art");
 
-document.addEventListener("click", function () {
+    let pixelAnimationStarted = false;
 
-    speechUnlocked = true;
+    function pixelReveal() {
 
-}, { once: true });
+        if (!cakeImage || pixelAnimationStarted) return;
 
+        function startReveal() {
 
-// ==========================================
-// SPLASH
-// ==========================================
+            if (
+                !cakeImage.naturalWidth ||
+                !cakeImage.naturalHeight ||
+                pixelAnimationStarted
+            ) return;
 
-let progress = 0;
+            pixelAnimationStarted = true;
 
-const bar = document.querySelector(".loader-fill");
-const text = document.getElementById("loadingText");
-const splash = document.getElementById("splash");
-const welcome = document.getElementById("welcomeScreen");
+            const wrap = cakeImage.parentElement;
+            const canvas = document.createElement("canvas");
 
-const messages = [
+            canvas.className = "cake-pixel-canvas";
 
-    "🤖 Initializing AI...",
-    "📡 Checking Sensors...",
-    "📶 Connecting ESP32...",
-    "🛰️ Activating Radar...",
-    "🚗 Detecting Vehicles...",
-    "🛣️ Building Smart Road...",
-    "💻 Loading Dashboard...",
-    "🧠 Starting AI Engine...",
-    "✅ System Ready!"
+            Object.assign(canvas.style, {
+                position: "absolute",
+                inset: "0",
+                width: "100%",
+                height: "100%",
+                pointerEvents: "none",
+                zIndex: "3"
+            });
 
+            wrap.appendChild(canvas);
+
+            const ctx = canvas.getContext("2d");
+
+            if (!ctx) {
+                canvas.remove();
+                cakeImage.style.visibility = "visible";
+                return;
+            }
+
+            const rect = cakeImage.getBoundingClientRect();
+
+            const width = Math.max(1, Math.round(rect.width));
+            const height = Math.max(1, Math.round(rect.height));
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const smallCanvas = document.createElement("canvas");
+            const smallCtx = smallCanvas.getContext("2d");
+
+            if (!smallCtx) {
+                canvas.remove();
+                return;
+            }
+
+            cakeImage.style.visibility = "hidden";
+
+            let step = 1;
+            const totalSteps = 22;
+
+            function drawStep() {
+
+                const maxDimension = Math.max(width, height);
+
+                const resolution = Math.max(
+                    5,
+                    Math.floor((step / totalSteps) * maxDimension)
+                );
+
+                const smallWidth = Math.max(
+                    1,
+                    Math.floor(width * resolution / maxDimension)
+                );
+
+                const smallHeight = Math.max(
+                    1,
+                    Math.floor(height * resolution / maxDimension)
+                );
+
+                smallCanvas.width = smallWidth;
+                smallCanvas.height = smallHeight;
+
+                smallCtx.imageSmoothingEnabled = true;
+
+                smallCtx.clearRect(
+                    0, 0, smallWidth, smallHeight
+                );
+
+                smallCtx.drawImage(
+                    cakeImage,
+                    0, 0,
+                    smallWidth, smallHeight
+                );
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.imageSmoothingEnabled = false;
+
+                ctx.drawImage(
+                    smallCanvas,
+                    0, 0,
+                    smallWidth, smallHeight,
+                    0, 0,
+                    width, height
+                );
+
+                if (step < totalSteps) {
+
+                    step++;
+                    setTimeout(drawStep, 100);
+
+                } else {
+
+                    setTimeout(() => {
+
+                        canvas.style.transition = "opacity 0.8s ease";
+                        canvas.style.opacity = "0";
+
+                        setTimeout(() => {
+                            cakeImage.style.visibility = "visible";
+                            canvas.remove();
+                        }, 850);
+
+                    }, 300);
+                }
+            }
+
+            drawStep();
+        }
+
+        if (cakeImage.complete && cakeImage.naturalWidth > 0) {
+            startReveal();
+        } else {
+            cakeImage.addEventListener("load", startReveal, {
+                once: true
+            });
+        }
+    }
+
+    // =====================================
+    // 7. CONFETTI
+    // =====================================
+
+    function createConfetti() {
+
+        const container = document.getElementById("cakeConfetti");
+
+        if (!container) return;
+
+        const colors = [
+            "#d6a8ff",
+            "#f4b8d8",
+            "#f3d58a",
+            "#c6a7ff",
+            "#ffffff"
+        ];
+
+        for (let i = 0; i < 55; i++) {
+
+            const piece = document.createElement("span");
+
+            piece.className = "confetti-piece";
+            piece.style.left = Math.random() * 100 + "%";
+            piece.style.top = "-15px";
+
+            piece.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            piece.style.animationDelay =
+                Math.random() * 2 + "s";
+
+            container.appendChild(piece);
+
+            setTimeout(() => piece.remove(), 5500);
+        }
+    }
+
+    // =====================================
+    // 8. CAKE CELEBRATION
+    // =====================================
+
+    let cakeAnimationStarted = false;
+
+    function startCakeCelebration() {
+
+        if (cakeAnimationStarted) return;
+
+        if (!cakeScene?.classList.contains("active")) return;
+
+        cakeAnimationStarted = true;
+
+        animateBirthdayHeading();
+        pixelReveal();
+
+        launchFireworks(cakeFireworks, 10);
+        createConfetti();
+    }
+
+    if (cakeScene) {
+
+        const observer = new MutationObserver(() => {
+            startCakeCelebration();
+        });
+
+        observer.observe(cakeScene, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+    }
+
+    // =====================================
+    // 9. BALLOON SPARKLES
+    // =====================================
+
+    function createSparkles(x, y) {
+
+        const colors = [
+            "#e9c98b",
+            "#f4b8d8",
+            "#c6a7ff",
+            "#ffffff"
+        ];
+
+        for (let i = 0; i < 16; i++) {
+
+            const sparkle = document.createElement("span");
+
+            sparkle.className = "sparkle-particle";
+
+            sparkle.style.position = "fixed";
+            sparkle.style.left = x + "px";
+            sparkle.style.top = y + "px";
+
+            sparkle.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 25 + Math.random() * 65;
+
+            sparkle.style.setProperty(
+                "--dx",
+                Math.cos(angle) * distance + "px"
+            );
+
+            sparkle.style.setProperty(
+                "--dy",
+                Math.sin(angle) * distance + "px"
+            );
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 1100);
+        }
+    }
+
+    // =====================================
+    // 10. WORD FLOATING FROM BALLOON
+    // =====================================
+
+    function animateFloatingWord(word, x, y) {
+
+        const flying = document.createElement("span");
+
+        flying.className = "flying-word";
+        flying.textContent = word;
+
+        flying.style.left = x + "px";
+        flying.style.top = y + "px";
+
+        document.body.appendChild(flying);
+
+        const moveX = (Math.random() - 0.5) * 150;
+        const moveY = -100 - Math.random() * 70;
+
+        flying.animate(
+            [
+                {
+                    transform: "translate(0, 0) scale(0.5)",
+                    opacity: 0
+                },
+                {
+                    transform: "translate(0, -15px) scale(1.15)",
+                    opacity: 1,
+                    offset: 0.2
+                },
+                {
+                    transform:
+                        `translate(${moveX}px, ${moveY}px) scale(1)`,
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 2300,
+                easing: "ease-out",
+                fill: "forwards"
+            }
+        );
+
+        // Sparkle trail
+        for (let i = 1; i <= 4; i++) {
+
+            setTimeout(() => {
+                createSparkles(
+                    x + moveX * (i / 5),
+                    y + moveY * (i / 5)
+                );
+            }, i * 300);
+        }
+
+        setTimeout(() => flying.remove(), 2400);
+    }
+
+    // =====================================
+    // 11. FINAL SENTENCE WORD ANIMATION
+    // =====================================
+
+    const words = [
+    "You",
+    "are",
+    "very",
+    "special",
+    "to",
+    "me."
 ];
 
+    const poppedWords = new Set();
 
-const timer = setInterval(function () {
+    function revealFinalSentence() {
 
-    progress++;
+        if (!revealedMessage) return;
 
-    if (bar) {
-        bar.style.width = progress + "%";
-    }
-
-
-    if (text) {
-
-        if (progress < 12) text.innerHTML = messages[0];
-        else if (progress < 24) text.innerHTML = messages[1];
-        else if (progress < 36) text.innerHTML = messages[2];
-        else if (progress < 48) text.innerHTML = messages[3];
-        else if (progress < 60) text.innerHTML = messages[4];
-        else if (progress < 72) text.innerHTML = messages[5];
-        else if (progress < 84) text.innerHTML = messages[6];
-        else if (progress < 96) text.innerHTML = messages[7];
-        else text.innerHTML = messages[8];
-
-    }
-
-
-    if (progress >= 100) {
-
-        clearInterval(timer);
-
-        setTimeout(function () {
-
-            if (splash) {
-                splash.style.display = "none";
-            }
-
-            if (welcome) {
-                welcome.classList.add("show");
-            }
-
-
-            setTimeout(function () {
-
-                if (welcome) {
-
-                    welcome.classList.remove("show");
-                    welcome.style.display = "none";
-
-                }
-
-
-                const dashboard = document.getElementById("dashboard");
-
-                if (dashboard) {
-                    dashboard.style.display = "block";
-                }
-
-
-                startClock();
-                startVehicleEngine();
-                startESP32DataPoller();
-
-            }, 7000);
-
-        }, 300);
-
-    }
-
-}, 70);
-
-
-// ==========================================
-// CLOCK
-// ==========================================
-
-function startClock() {
-
-    setInterval(() => {
-
-        const timeElem = document.getElementById("time");
-
-        if (timeElem) {
-
-            const now = new Date();
-
-            timeElem.innerText =
-                now.toLocaleTimeString();
-
+        if (balloonHint) {
+            balloonHint.textContent =
+                "A little message, from the heart... ♡";
         }
 
-    }, 1000);
+        const slots =
+            revealedMessage.querySelectorAll(".sentence-slot");
 
-}
+        words.forEach((word, index) => {
 
+            setTimeout(() => {
 
-// ==========================================
-// RESET ALERTS
-// ==========================================
+                const slot = slots[index];
 
-function resetDashboardAlerts() {
+                if (!slot) return;
 
-    const leftAlertElem =
-        document.getElementById("leftAlert");
+                const rect = slot.getBoundingClientRect();
 
-    const rightAlertElem =
-        document.getElementById("rightAlert");
+                const startX = window.innerWidth / 2;
+                const startY = window.innerHeight / 2;
 
-    const mainStatusElem =
-        document.getElementById("systemStatus");
+                const flying = document.createElement("span");
 
+                flying.className = "flying-word";
+                flying.textContent = word;
 
-    if (leftAlertElem) {
+                flying.style.left = startX + "px";
+                flying.style.top = startY + "px";
 
-        leftAlertElem.innerText =
-            "STATUS: CLEAR / SAFE";
+                document.body.appendChild(flying);
 
-        leftAlertElem.className =
-            "side-alert";
+                const endX =
+                    rect.left + rect.width / 2 - startX;
 
-    }
+                const endY =
+                    rect.top + rect.height / 2 - startY;
 
-
-    if (rightAlertElem) {
-
-        rightAlertElem.innerText =
-            "STATUS: CLEAR / SAFE";
-
-        rightAlertElem.className =
-            "side-alert";
-
-    }
-
-
-    if (mainStatusElem) {
-
-        mainStatusElem.innerText =
-            "SAFE";
-
-        mainStatusElem.style.color =
-            "lime";
-
-    }
-
-}
-
-
-// ==========================================
-// DEMO / LIVE TOGGLE
-// ==========================================
-
-function toggleDemoMode() {
-
-    isDemoMode = !isDemoMode;
-
-    const btn =
-        document.getElementById("modeToggleBtn");
-
-    const demoControls =
-        document.querySelector(".demo-controls");
-
-    const redCar =
-        document.getElementById("redCar");
-
-    const greenCar =
-        document.getElementById("greenCar");
-
-
-    if (btn) {
-
-        btn.innerText =
-            isDemoMode
-                ? "🎮 Mode: DEMO"
-                : "📡 Mode: LIVE (ESP32)";
-
-    }
-
-
-    resetDashboardAlerts();
-
-
-    if (isDemoMode) {
-
-        if (demoControls) {
-            demoControls.style.display = "flex";
-        }
-
-        if (redCar) {
-            redCar.style.opacity = "1";
-        }
-
-        if (greenCar) {
-            greenCar.style.opacity = "1";
-        }
-
-        speak("Switched to Demo Simulation Mode");
-
-    }
-
-    else {
-
-        if (demoControls) {
-            demoControls.style.display = "none";
-        }
-
-        if (redCar) {
-            redCar.style.opacity = "0";
-        }
-
-        if (greenCar) {
-            greenCar.style.opacity = "0";
-        }
-
-        speak("Switched to Live ESP32 Hardware Mode");
-
-    }
-
-}
-
-
-// ==========================================
-// DEMO VEHICLE ENGINE
-// ==========================================
-
-function startVehicleEngine() {
-
-    let redProgress = 0;
-    let greenProgress = 1;
-
-    const carSpeed = 0.002;
-
-
-    function animateVehicles() {
-
-        if (isDemoMode && !obstacleActive) {
-
-            redProgress += carSpeed;
-
-            if (redProgress > 0.85) {
-                redProgress = 0;
-            }
-
-
-            greenProgress -= carSpeed;
-
-            if (greenProgress < 0.15) {
-                greenProgress = 1;
-            }
-
-
-            updateCarOnPath(
-                "redCar",
-                redProgress
-            );
-
-            updateCarOnPath(
-                "greenCar",
-                greenProgress
-            );
-
-
-            checkObstacleLogic(redProgress);
-
-            updateDashboardData(
-                redProgress,
-                greenProgress
-            );
-
-        }
-
-
-        requestAnimationFrame(
-            animateVehicles
-        );
-
-    }
-
-
-    requestAnimationFrame(
-        animateVehicles
-    );
-
-}
-
-
-// ==========================================
-// RESPONSIVE SVG CAR POSITION
-// ==========================================
-
-function updateCarOnPath(carId, progressRatio) {
-
-    const roadPath =
-        document.getElementById("roadPath");
-
-    const carElem =
-        document.getElementById(carId);
-
-    const roadSVG =
-        document.getElementById("roadSVG");
-
-
-    if (!roadPath || !carElem || !roadSVG) {
-        return;
-    }
-
-
-    const pathLength =
-        roadPath.getTotalLength();
-
-
-    const safeProgress =
-        Math.max(
-            0,
-            Math.min(
-                1,
-                progressRatio
-            )
-        );
-
-
-    const offset =
-        carId === "redCar"
-            ? -12
-            : 12;
-
-
-    const point =
-        roadPath.getPointAtLength(
-            safeProgress * pathLength
-        );
-
-
-    const nextProgress =
-        Math.min(
-            1,
-            safeProgress + 0.01
-        );
-
-
-    const nextPoint =
-        roadPath.getPointAtLength(
-            nextProgress * pathLength
-        );
-
-
-    const angle =
-        Math.atan2(
-            nextPoint.y - point.y,
-            nextPoint.x - point.x
-        ) * (180 / Math.PI);
-
-
-    /*
-       SVG coordinates are 900 x 420.
-       Convert them to actual displayed pixels.
-    */
-
-    const viewBox =
-        roadSVG.viewBox.baseVal;
-
-
-    const rect =
-        roadSVG.getBoundingClientRect();
-
-
-    if (!viewBox.width || !viewBox.height) {
-        return;
-    }
-
-
-    const scaleX =
-        rect.width / viewBox.width;
-
-
-    const scaleY =
-        rect.height / viewBox.height;
-
-
-    const x =
-        point.x * scaleX;
-
-
-    const y =
-        point.y * scaleY;
-
-
-    /*
-       Offset is also scaled with map.
-    */
-
-    const scaledOffset =
-        offset * scaleY;
-
-
-    carElem.style.left =
-        `${x}px`;
-
-    carElem.style.top =
-        `${y + scaledOffset}px`;
-
-
-    carElem.style.transform =
-        `translate(-50%, -50%) rotate(${angle}deg)`;
-
-}
-
-
-// ==========================================
-// STATIC OBSTACLE LOGIC
-// ==========================================
-
-function checkObstacleLogic(currentRedPos) {
-
-    if (
-        Math.abs(
-            currentRedPos - lastRedPos
-        ) < 0.0001 &&
-
-        currentRedPos > 0.35 &&
-        currentRedPos < 0.65
-    ) {
-
-        staticTimer += 16;
-
-
-        if (
-            staticTimer >= 5000 &&
-            !obstacleActive
-        ) {
-
-            triggerObstacleAlert(true);
-
-        }
-
-    }
-
-    else {
-
-        if (!obstacleActive) {
-            staticTimer = 0;
-        }
-
-    }
-
-
-    lastRedPos =
-        currentRedPos;
-
-}
-
-
-// ==========================================
-// DEMO DASHBOARD DATA
-// ==========================================
-
-function updateDashboardData(
-    redPos,
-    greenPos
-) {
-
-    if (
-        ambulanceActive ||
-        obstacleActive
-    ) {
-        return;
-    }
-
-
-    const redDistToCurve =
-        Math.max(
-            0,
-            Math.round(
-                Math.abs(
-                    0.55 - redPos
-                ) * 100
-            )
-        );
-
-
-    const greenDistToCurve =
-        Math.max(
-            0,
-            Math.round(
-                Math.abs(
-                    greenPos - 0.55
-                ) * 100
-            )
-        );
-
-
-    const leftDistance =
-        document.getElementById(
-            "leftDistance"
-        );
-
-    const rightDistance =
-        document.getElementById(
-            "rightDistance"
-        );
-
-    const leftSpeed =
-        document.getElementById(
-            "leftSpeed"
-        );
-
-    const rightSpeed =
-        document.getElementById(
-            "rightSpeed"
-        );
-
-    const leftCount =
-        document.getElementById(
-            "leftCount"
-        );
-
-    const rightCount =
-        document.getElementById(
-            "rightCount"
-        );
-
-
-    if (leftDistance) {
-
-        leftDistance.innerText =
-            `${redDistToCurve} cm`;
-
-    }
-
-
-    if (leftSpeed) {
-
-        leftSpeed.innerText =
-            redDistToCurve < 50
-                ? `${Math.floor(Math.random() * 5 + 30)} km/h`
-                : "--";
-
-    }
-
-
-    if (leftCount) {
-
-        leftCount.innerText =
-            redPos > 0.05 &&
-            redPos < 0.70
-                ? "1"
-                : "0";
-
-    }
-
-
-    if (rightDistance) {
-
-        rightDistance.innerText =
-            `${greenDistToCurve} cm`;
-
-    }
-
-
-    if (rightSpeed) {
-
-        rightSpeed.innerText =
-            greenDistToCurve < 50
-                ? `${Math.floor(Math.random() * 5 + 28)} km/h`
-                : "--";
-
-    }
-
-
-    if (rightCount) {
-
-        rightCount.innerText =
-            greenPos < 0.95 &&
-            greenPos > 0.30
-                ? "1"
-                : "0";
-
-    }
-
-
-    const leftAlertElem =
-        document.getElementById(
-            "leftAlert"
-        );
-
-    const rightAlertElem =
-        document.getElementById(
-            "rightAlert"
-        );
-
-    const mainStatusElem =
-        document.getElementById(
-            "systemStatus"
-        );
-
-
-    if (
-        redPos >= 0.42 &&
-        redPos <= 0.60
-    ) {
-
-        if (rightAlertElem) {
-
-            rightAlertElem.innerText =
-                "🚨 DANGER: CAR FROM LEFT!";
-
-            rightAlertElem.className =
-                "side-alert danger";
-
-        }
-
-    }
-
-    else if (
-        redPos >= 0.28 &&
-        redPos < 0.42
-    ) {
-
-        if (rightAlertElem) {
-
-            rightAlertElem.innerText =
-                "⚠️ WARNING: CAR APPROACHING";
-
-            rightAlertElem.className =
-                "side-alert warning";
-
-        }
-
-    }
-
-    else {
-
-        if (rightAlertElem) {
-
-            rightAlertElem.innerText =
-                "STATUS: CLEAR / SAFE";
-
-            rightAlertElem.className =
-                "side-alert";
-
-        }
-
-    }
-
-
-    if (
-        greenPos <= 0.68 &&
-        greenPos >= 0.50
-    ) {
-
-        if (leftAlertElem) {
-
-            leftAlertElem.innerText =
-                "🚨 DANGER: CAR FROM RIGHT!";
-
-            leftAlertElem.className =
-                "side-alert danger";
-
-        }
-
-    }
-
-    else if (
-        greenPos <= 0.82 &&
-        greenPos > 0.68
-    ) {
-
-        if (leftAlertElem) {
-
-            leftAlertElem.innerText =
-                "⚠️ WARNING: CAR APPROACHING";
-
-            leftAlertElem.className =
-                "side-alert warning";
-
-        }
-
-    }
-
-    else {
-
-        if (leftAlertElem) {
-
-            leftAlertElem.innerText =
-                "STATUS: CLEAR / SAFE";
-
-            leftAlertElem.className =
-                "side-alert";
-
-        }
-
-    }
-
-
-    if (
-        redPos >= 0.42 &&
-        greenPos <= 0.68
-    ) {
-
-        if (mainStatusElem) {
-
-            mainStatusElem.innerText =
-                "🚨 CRITICAL COLLISION RISK 🚨";
-
-            mainStatusElem.style.color =
-                "red";
-
-        }
-
-    }
-
-    else if (
-        redPos >= 0.28 ||
-        greenPos <= 0.82
-    ) {
-
-        if (mainStatusElem) {
-
-            mainStatusElem.innerText =
-                "⚠️ CAUTION ⚠️";
-
-            mainStatusElem.style.color =
-                "yellow";
-
-        }
-
-    }
-
-    else {
-
-        if (mainStatusElem) {
-
-            mainStatusElem.innerText =
-                "SAFE";
-
-            mainStatusElem.style.color =
-                "lime";
-
-        }
-
-    }
-
-}
-
-
-// ==========================================
-// AMBULANCE DEMO
-// ==========================================
-
-function triggerAmbulanceDemo() {
-
-    ambulanceActive = true;
-
-
-    const banner =
-        document.getElementById(
-            "emergencyBanner"
-        );
-
-    const bannerText =
-        document.getElementById(
-            "bannerText"
-        );
-
-
-    if (banner && bannerText) {
-
-        banner.className = "";
-
-        bannerText.innerText =
-            "🚑 EMERGENCY: AMBULANCE APPROACHING - PLEASE GIVE WAY!";
-
-    }
-
-
-    speak(
-        "Warning! Ambulance detected. Please give way!"
-    );
-
-
-    setTimeout(() => {
-
-        ambulanceActive = false;
-
-        if (banner) {
-            banner.className =
-                "banner-hidden";
-        }
-
-    }, 6000);
-
-}
-
-
-// ==========================================
-// OBSTACLE DEMO
-// ==========================================
-
-function triggerObstacleDemo() {
-
-    obstacleActive = true;
-
-    triggerObstacleAlert(true);
-
-
-    setTimeout(() => {
-
-        triggerObstacleAlert(false);
-
-    }, 6000);
-
-}
-
-
-// ==========================================
-// OBSTACLE ALERT
-// ==========================================
-
-function triggerObstacleAlert(state) {
-
-    obstacleActive = state;
-
-
-    const banner =
-        document.getElementById(
-            "emergencyBanner"
-        );
-
-    const bannerText =
-        document.getElementById(
-            "bannerText"
-        );
-
-
-    if (state) {
-
-        if (banner && bannerText) {
-
-            banner.className = "";
-
-            bannerText.innerText =
-                "🚧 WARNING: STATIC OBSTACLE / ROAD BLOCKED AHEAD!";
-
-        }
-
-
-        speak(
-            "Warning! Static obstacle detected on curve. Road blocked!"
-        );
-
-    }
-
-    else {
-
-        if (banner) {
-
-            banner.className =
-                "banner-hidden";
-
-        }
-
-        staticTimer = 0;
-
-    }
-
-}
-
-
-// ==========================================
-// LIVE ESP32 DATA
-// ==========================================
-
-function startESP32DataPoller() {
-
-    setInterval(async () => {
-
-        if (isDemoMode) {
-            return;
-        }
-
-
-        try {
-
-            /*
-               IMPORTANT:
-               Matches our ESP32 Web Server:
-
-               /api/status
-
-               leftDistance
-               rightDistance
-               ambulance
-               nightMode
-            */
-
-            const response =
-                await fetch(
-                    "/api/status",
+                const animation = flying.animate(
+                    [
+                        {
+                            transform: "translate(-50%, -50%) scale(0.3)",
+                            opacity: 0
+                        },
+                        {
+                            transform: "translate(-50%, -50%) scale(1.3)",
+                            opacity: 1,
+                            offset: 0.25
+                        },
+                        {
+                            transform:
+                                `translate(calc(-50% + ${endX}px), calc(-50% + ${endY}px)) scale(1)`,
+                            opacity: 1
+                        }
+                    ],
                     {
-                        cache: "no-store"
+                        duration: 850,
+                        easing: "cubic-bezier(.2,.8,.2,1)",
+                        fill: "forwards"
                     }
                 );
 
+                animation.onfinish = () => {
 
-            if (!response.ok) {
-                throw new Error(
-                    "ESP32 HTTP error"
-                );
-            }
+                    slot.textContent = word;
+                    slot.style.opacity = "1";
 
+                    flying.remove();
 
-            const data =
-                await response.json();
-
-
-            const redCar =
-                document.getElementById(
-                    "redCar"
-                );
-
-            const greenCar =
-                document.getElementById(
-                    "greenCar"
-                );
-
-            const leftAlertElem =
-                document.getElementById(
-                    "leftAlert"
-                );
-
-            const rightAlertElem =
-                document.getElementById(
-                    "rightAlert"
-                );
-
-            const mainStatusElem =
-                document.getElementById(
-                    "systemStatus"
-                );
-
-
-            /*
-               ESP32 uses:
-
-               leftDistance
-               rightDistance
-            */
-
-            const leftDist =
-                Number(
-                    data.leftDistance
-                );
-
-
-            const rightDist =
-                Number(
-                    data.rightDistance
-                );
-
-
-            /*
-               IMPORTANT:
-               Project geometry:
-
-               LEFT  = 50 cm
-               RIGHT = 35 cm
-            */
-
-            const hasLeftCar =
-                Number.isFinite(leftDist) &&
-                leftDist > 0 &&
-                leftDist <= 50;
-
-
-            const hasRightCar =
-                Number.isFinite(rightDist) &&
-                rightDist > 0 &&
-                rightDist <= 35;
-
-
-            // ======================================
-            // LEFT VEHICLE
-            // ======================================
-
-            if (hasLeftCar) {
-
-                if (redCar) {
-                    redCar.style.opacity = "1";
-                }
-
-
-                /*
-                   50 cm detection range
-                   mapped to first part of road
-                */
-
-                const leftPosRatio =
-                    (
-                        50 - leftDist
-                    ) / 50 * 0.55;
-
-
-                updateCarOnPath(
-                    "redCar",
-                    leftPosRatio
-                );
-
-
-                if (rightAlertElem) {
-
-                    if (leftDist < 25) {
-
-                        rightAlertElem.innerText =
-                            "🚨 DANGER: CAR FROM LEFT!";
-
-                        rightAlertElem.className =
-                            "side-alert danger";
-
-                    }
-
-                    else {
-
-                        rightAlertElem.innerText =
-                            "⚠️ WARNING: CAR APPROACHING";
-
-                        rightAlertElem.className =
-                            "side-alert warning";
-
-                    }
-
-                }
-
-            }
-
-            else {
-
-                if (redCar) {
-                    redCar.style.opacity = "0";
-                }
-
-
-                if (rightAlertElem) {
-
-                    rightAlertElem.innerText =
-                        "STATUS: CLEAR / SAFE";
-
-                    rightAlertElem.className =
-                        "side-alert";
-
-                }
-
-            }
-
-
-            // ======================================
-            // RIGHT VEHICLE
-            // ======================================
-
-            if (hasRightCar) {
-
-                if (greenCar) {
-                    greenCar.style.opacity = "1";
-                }
-
-
-                /*
-                   35 cm detection range
-                */
-
-                const rightPosRatio =
-                    1.0 -
-                    (
-                        (
-                            35 - rightDist
-                        ) / 35 * 0.45
+                    slot.animate(
+                        [
+                            { transform: "scale(1.3)" },
+                            { transform: "scale(1)" }
+                        ],
+                        {
+                            duration: 350,
+                            easing: "ease-out"
+                        }
                     );
+                };
 
+            }, index * 550);
 
-                updateCarOnPath(
-                    "greenCar",
-                    rightPosRatio
-                );
+        });
 
+        setTimeout(() => {
 
-                if (leftAlertElem) {
-
-                    if (rightDist < 17.5) {
-
-                        leftAlertElem.innerText =
-                            "🚨 DANGER: CAR FROM RIGHT!";
-
-                        leftAlertElem.className =
-                            "side-alert danger";
-
-                    }
-
-                    else {
-
-                        leftAlertElem.innerText =
-                            "⚠️ WARNING: CAR APPROACHING";
-
-                        leftAlertElem.className =
-                            "side-alert warning";
-
-                    }
-
-                }
-
+            if (balloonContinue) {
+                balloonContinue.disabled = false;
             }
 
-            else {
-
-                if (greenCar) {
-                    greenCar.style.opacity = "0";
-                }
-
-
-                if (leftAlertElem) {
-
-                    leftAlertElem.innerText =
-                        "STATUS: CLEAR / SAFE";
-
-                    leftAlertElem.className =
-                        "side-alert";
-
-                }
-
+            if (balloonHint) {
+                balloonHint.textContent =
+                    "You are very special to me. ♡";
             }
 
+        }, words.length * 550 + 1000);
+    }
 
-            // ======================================
-            // MAIN SYSTEM STATUS
-            // ======================================
+    // =====================================
+    // 12. BALLOON CLICK EVENTS
+    // =====================================
+
+    balloons.forEach(balloon => {
+
+        balloon.addEventListener("click", () => {
+
+            const index = Number(balloon.dataset.index);
 
             if (
-                hasLeftCar &&
-                hasRightCar
-            ) {
+                poppedWords.has(index) ||
+                index < 0 ||
+                index >= words.length
+            ) return;
 
-                if (mainStatusElem) {
+            poppedWords.add(index);
 
-                    mainStatusElem.innerText =
-                        "🚨 CRITICAL COLLISION RISK 🚨";
+            const rect = balloon.getBoundingClientRect();
 
-                    mainStatusElem.style.color =
-                        "red";
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
 
-                }
+            // Pop sparkles
+            createSparkles(centerX, centerY);
 
-            }
-
-            else if (
-                hasLeftCar ||
-                hasRightCar
-            ) {
-
-                if (mainStatusElem) {
-
-                    mainStatusElem.innerText =
-                        "⚠️ CAUTION ⚠️";
-
-                    mainStatusElem.style.color =
-                        "yellow";
-
-                }
-
-            }
-
-            else {
-
-                if (mainStatusElem) {
-
-                    mainStatusElem.innerText =
-                        "SAFE";
-
-                    mainStatusElem.style.color =
-                        "lime";
-
-                }
-
-            }
-
-
-            // ======================================
-            // DISTANCE
-            // ======================================
-
-            const leftDistanceElem =
-                document.getElementById(
-                    "leftDistance"
-                );
-
-            const rightDistanceElem =
-                document.getElementById(
-                    "rightDistance"
-                );
-
-
-            if (leftDistanceElem) {
-
-                leftDistanceElem.innerText =
-                    hasLeftCar
-                        ? `${leftDist} cm`
-                        : "--";
-
-            }
-
-
-            if (rightDistanceElem) {
-
-                rightDistanceElem.innerText =
-                    hasRightCar
-                        ? `${rightDist} cm`
-                        : "--";
-
-            }
-
-
-            // ======================================
-            // VEHICLE COUNT
-            // ======================================
-
-            const leftCountElem =
-                document.getElementById(
-                    "leftCount"
-                );
-
-            const rightCountElem =
-                document.getElementById(
-                    "rightCount"
-                );
-
-
-            if (leftCountElem) {
-
-                leftCountElem.innerText =
-                    hasLeftCar ? "1" : "0";
-
-            }
-
-
-            if (rightCountElem) {
-
-                rightCountElem.innerText =
-                    hasRightCar ? "1" : "0";
-
-            }
-
-
-            // ======================================
-            // SENSOR HEALTH
-            // ======================================
-
-            const leftHealth =
-                document.getElementById(
-                    "leftSensorHealth"
-                );
-
-            const rightHealth =
-                document.getElementById(
-                    "rightSensorHealth"
-                );
-
-
-            /*
-               Current ESP32 status endpoint
-               does not yet provide leftOK/rightOK.
-
-               Therefore don't falsely show FAULTY.
-            */
-
-            if (leftHealth) {
-                leftHealth.innerText =
-                    "🟢 CONNECTED";
-            }
-
-            if (rightHealth) {
-                rightHealth.innerText =
-                    "🟢 CONNECTED";
-            }
-
-
-            // ======================================
-            // NIGHT MODE
-            // ======================================
-
-            if (
-                typeof data.nightMode !==
-                "undefined"
-            ) {
-
-                const newNightMode =
-                    Boolean(
-                        data.nightMode
-                    );
-
-
-                if (
-                    newNightMode !==
-                    isNightMode
-                ) {
-
-                    isNightMode =
-                        newNightMode;
-
-
-                    document.body.className =
-                        isNightMode
-                            ? "night-mode"
-                            : "day-mode";
-
-
-                    const themeElem =
-                        document.getElementById(
-                            "themeMode"
-                        );
-
-
-                    if (themeElem) {
-
-                        themeElem.innerText =
-                            isNightMode
-                                ? "🌙 Night Mode"
-                                : "☀️ Day Mode";
-
-                    }
-
-                }
-
-            }
-
-
-            // ======================================
-            // OBSTACLE
-            // ======================================
-
-            if (data.isObstacle) {
-
-                triggerObstacleAlert(true);
-
-            }
-
-            else if (
-                obstacleActive &&
-                !data.isObstacle
-            ) {
-
-                triggerObstacleAlert(false);
-
-            }
-
-
-            // ======================================
-            // AMBULANCE
-            // ======================================
-
-            const ambulance =
-                Boolean(
-                    data.ambulance
-                );
-
-
-            /*
-               Only trigger alert when state
-               changes from false -> true.
-
-               Prevents repeated speech every 200 ms.
-            */
-
-            if (
-                ambulance &&
-                !lastAmbulanceState
-            ) {
-
-                triggerAmbulanceDemo();
-
-            }
-
-
-            lastAmbulanceState =
-                ambulance;
-
-
-            // ======================================
-            // ESP32 ONLINE
-            // ======================================
-
-            const espElem =
-                document.getElementById(
-                    "esp"
-                );
-
-
-            if (espElem) {
-
-                espElem.innerText =
-                    "🟢 ESP32: Online";
-
-            }
-
-
-            const wifiElem =
-                document.getElementById(
-                    "wifi"
-                );
-
-
-            if (wifiElem) {
-
-                wifiElem.innerText =
-                    "📶 WiFi: Connected";
-
-            }
-
-        }
-
-        catch (err) {
-
-            console.log(
-                "ESP32 connection error:",
-                err
+            // Balloon se word bahar aayega
+            animateFloatingWord(
+                words[index],
+                centerX,
+                centerY
             );
 
+            balloon.classList.add("popped");
 
-            const espElem =
-                document.getElementById(
-                    "esp"
-                );
-
-
-            if (espElem) {
-
-                espElem.innerText =
-                    "🔴 ESP32: Offline";
-
+            if (balloonHint) {
+                balloonHint.textContent =
+                    `${poppedWords.size} of 6 little surprises discovered ✨`;
             }
 
+            // All six balloons popped
+            if (poppedWords.size === 6) {
 
-            const wifiElem =
-                document.getElementById(
-                    "wifi"
-                );
-
-
-            if (wifiElem) {
-
-                wifiElem.innerText =
-                    "📶 WiFi: Disconnected";
-
+                setTimeout(() => {
+                    revealFinalSentence();
+                }, 900);
             }
 
+        });
+
+    });
+// =====================================
+// 13. BALLOON CONTINUE BUTTON
+// =====================================
+
+const letterScene = document.getElementById("letterScene");
+const handwrittenText = document.getElementById("handwrittenText");
+const writingCursor = document.getElementById("writingCursor");
+
+const myLetter = `Hey!
+
+Sabse pehle toh wish you a very, very, very Happy Birthday♡♡♡♡
+
+I hope jitni khush tu abhi ye letter padhte hue hai, Thakur Ji aur Shree Ji tujhe hamesha itna hi khush rakhein.
+
+Mujhe samajh mein nahi aa raha ki main kya likhun tere baare mein. Jitna likhun, utna kam hai.
+
+Par today is your birthday! Main tera birthday utna special toh nahi bana sakta, par haan, usmein thodi happiness aur thoda bahut khaas zaroor bana sakta hoon.
+
+Is tarah ke surprises banane ke liye multiple apps available hain, but I decided ki main khud se banaunga. I know utna achha bhi nahi bana paaya, but itna bana diya ki tujhe itni baar ka Happy Birthday ek saath wish kar sakun.
+
+Mujhe abhi tK do hi aise friend mile jinhone mere sath bina mtlb ke dosti ki or unme se ek tu hai.
+
+Tere liye itna to banta hai.
+
+Tere saath mera har moment specail hai. Tere saath ldai bhi ki jhgda bhi but still you are my bestfriend.
+
+Thank you for encouraging me that day. Agar us din tune mujhe itna force nahi kiya hota, toh main kabhi nahi bata pata.
+
+Abhi bhi tere liye ek gift aur ek baat pending hai.
+
+Jitna samajh mein aaya, maine likh diya. Pata nahi tujhe achha laga bhi hoga ya nahi, but current phase mein mujhe jitna aata tha, maine use kiya. Bas itna hi...
+
+Aur zyada main likh nahi paaunga.
+
+Ek baar phir se Happy Birthday BESTIE ♡
+
+— Sid `;
+
+let letterStarted = false;
+
+function startHandwriting() {
+    if (letterStarted || !handwrittenText) return;
+
+    letterStarted = true;
+    let index = 0;
+    handwrittenText.textContent = "";
+
+    const timer = setInterval(() => {
+        handwrittenText.textContent += myLetter[index];
+        index++;
+
+        if (index >= myLetter.length) {
+            clearInterval(timer);
+            if (writingCursor) writingCursor.style.display = "none";
         }
-
-    }, 200);
-
+    }, 75);
 }
+
+balloonContinue?.addEventListener("click", () => {
+    if (balloonContinue.disabled) return;
+
+    if (letterScene) {
+        showScene(letterScene);
+        startHandwriting();
+    }
+});
+
+});
